@@ -6,7 +6,7 @@ export default function AppShell({
   return (
     <div className="flex min-h-dvh flex-col">
       {/* `relative` anchors the mobile drawer, which is positioned against the header. */}
-      <header className="relative border-b border-slate-200 bg-white">
+      <header className="relative border-b border-border bg-surface">
         <div className="mx-auto flex w-full max-w-5xl items-center gap-4 px-4 py-3">
           <span className="min-w-0 truncate text-base font-semibold">Shell</span>
           <PrimaryNav />
