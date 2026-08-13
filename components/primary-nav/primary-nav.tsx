@@ -25,7 +25,7 @@ export default function PrimaryNav() {
         aria-expanded={open}
         aria-label={open ? "Close menu" : "Open menu"}
         onClick={() => setOpen((isOpen) => !isOpen)}
-        className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-slate-200 text-slate-700 sm:hidden"
+        className="inline-flex h-9 w-9 items-center justify-center border border-border text-foreground sm:hidden"
       >
         <svg
           aria-hidden="true"
@@ -47,12 +47,14 @@ export default function PrimaryNav() {
       {/*
         One set of link nodes for both layouts: below `sm` the list is hidden until the
         hamburger opens it as a drawer, and from `sm` up it is a plain inline row.
+        The drawer separates itself with a border rather than a shadow, so the shell
+        stays flat.
       */}
       <ul
         id="primary-nav-links"
         className={
           open
-            ? "absolute inset-x-0 top-full z-20 flex flex-col gap-1 border-b border-slate-200 bg-white p-4 text-sm font-medium shadow-lg sm:static sm:z-auto sm:flex-row sm:items-center sm:border-0 sm:p-0 sm:shadow-none"
+            ? "absolute inset-x-0 top-full z-20 flex flex-col gap-1 border-b border-border bg-surface p-4 text-sm font-medium sm:static sm:z-auto sm:flex-row sm:items-center sm:border-0 sm:p-0"
             : "hidden text-sm font-medium sm:flex sm:flex-row sm:items-center sm:gap-1"
         }
       >
@@ -66,8 +68,8 @@ export default function PrimaryNav() {
                 aria-current={active ? "page" : undefined}
                 className={
                   active
-                    ? "block rounded-md bg-slate-100 px-3 py-2 text-slate-900"
-                    : "block rounded-md px-3 py-2 text-slate-600 hover:bg-slate-100"
+                    ? "block bg-subtle px-3 py-2 text-foreground"
+                    : "block px-3 py-2 text-muted hover:bg-subtle"
                 }
               >
                 {label}
